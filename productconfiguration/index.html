@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>AR Product Configurator</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      #app { position:fixed; inset:0; }
+      .top { position:fixed; top:10px; left:50%; transform:translateX(-50%); color:#fff; background:rgba(0,0,0,.45); padding:8px 12px; border-radius:10px; font:12px system-ui; }
+      .hud { position:fixed; left:10px; right:10px; bottom:10px; display:flex; flex-wrap:wrap; gap:10px; font:13px system-ui; color:#fff; pointer-events:none; }
+      .card { pointer-events:auto; background:rgba(0,0,0,.55); padding:10px 12px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); min-width:280px; }
+      .row { display:flex; align-items:center; gap:10px; margin:6px 0; }
+      .label { min-width:80px; opacity:.9; }
+      select, input[type="range"], button { all:unset; background:#1a2533; color:#fff; padding:7px 10px; border-radius:8px; border:1px solid rgba(255,255,255,.08); cursor:pointer; }
+      select { cursor:pointer; }
+      .swatches { display:flex; gap:6px; flex-wrap:wrap; }
+      .swatch { width:18px; height:18px; border-radius:50%; border:1px solid rgba(255,255,255,.4); cursor:pointer; }
+      .pill { background:rgba(0,0,0,.45); padding:6px 10px; border-radius:999px; }
+      .grid { display:grid; grid-template-columns:auto auto; gap:8px 10px; align-items:center; }
+      label { user-select:none; }
+      .small { font-size:12px; opacity:.85; }
+      .sep { height:1px; background:rgba(255,255,255,.08); margin:8px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="top">Tap untuk menaruh produk. Cubit = scale, dua-jari = rotate.</div>
+    <div id="app"></div>
+
+    <div class="hud">
+      <div class="card">
+        <div class="row"><span class="label">Variant</span>
+          <select id="variant">
+            <option value="standard">Standard</option>
+            <option value="pro">Pro</option>
+          </select>
+          <span class="pill small" id="variantStatus">(GLB/placeholder)</span>
+        </div>
+        <div class="row">
+          <span class="label">Warna</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="row">
+          <span class="label">Skala</span>
+          <input id="scale" type="range" min="0.5" max="2.0" step="0.01" value="1.0" />
+          <span class="pill small" id="scaleVal">1.00×</span>
+        </div>
+        <div class="sep"></div>
+        <div class="grid">
+          <label><input id="att-guard" type="checkbox" checked /> Guard</label>
+          <label><input id="att-stand" type="checkbox" /> Stand</label>
+          <label><input id="att-hose" type="checkbox" /> Hose</label>
+          <span></span>
+        </div>
+        <div class="sep"></div>
+        <div class="grid small">
+          <span>Lebar (W)</span><span class="pill" id="w">-</span>
+          <span>Dalam (D)</span><span class="pill" id="d">-</span>
+          <span>Tinggi (H)</span><span class="pill" id="h">-</span>
+          <span>Area</span><span class="pill" id="area">-</span>
+        </div>
+        <div class="sep"></div>
+        <div class="row">
+          <button id="reposition">Reposition</button>
+          <button id="reset">Reset</button>
+          <button id="export">Export Config</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Panduan Step-by-Step</title>
+    <style>
+      html, body { margin:0; height:100%; background:#0b0f14; }
+      #app { position:fixed; inset:0; }
+      .hud { position:fixed; left:14px; right:14px; top:14px; display:flex; gap:8px; align-items:center; justify-content:space-between; font-family: system-ui, Arial; }
+      .panel { background:rgba(0,0,0,.55); color:#fff; padding:10px 12px; border-radius:12px; box-shadow: 0 5px 16px rgba(0,0,0,.25); }
+      .title { font-weight:600; font-size:14px; }
+      .desc { font-size:13px; opacity:.9; margin-top:4px; max-width:60ch; }
+      .controls { display:flex; gap:8px; align-items:center; }
+      button { all:unset; background:#1a2533; color:#fff; padding:8px 12px; border-radius:10px; cursor:pointer; font-size:13px; border:1px solid rgba(255,255,255,.08); }
+      button:hover { background:#223041; }
+      .badge { font-size:12px; opacity:.8; }
+      .footer { position:fixed; left:50%; transform:translateX(-50%); bottom:12px; color:#c9d8ee; background:rgba(0,0,0,.45); padding:8px 12px; border-radius:10px; font: 12px system-ui; }
+      @media (max-width: 720px) { .desc { max-width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div class="hud">
+      <div class="panel" style="flex:1;">
+        <div class="title" id="step-title">Step 1</div>
+        <div class="desc" id="step-desc">Deskripsi langkah.</div>
+        <div class="badge" id="step-badge">Target: -</div>
+      </div>
+      <div class="controls">
+        <button id="btn-reset" title="Reset">Reset</button>
+        <button id="btn-prev">◀ Prev</button>
+        <button id="btn-next">Next ▶</button>
+      </div>
+    </div>
+
+    <div class="footer">Tip: Gunakan mouse drag untuk orbit, scroll untuk zoom. Part yang aktif akan berkedip.</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

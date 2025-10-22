@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>AR Penempatan Produk</title>
+<!-- Permissions Policy untuk WebXR (browser modern biasanya cukup lewat https) -->
+<meta http-equiv="origin-trial" content="">
+<style>
+html, body { margin: 0; height: 100%; background: #000; }
+#ui { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 14px; font-family: system-ui, Arial; color: #fff; pointer-events: none; }
+.pill { display: inline-block; background: rgba(0,0,0,.55); padding: 8px 10px; border-radius: 999px; margin-right: 8px; font-size: 13px; }
+.hint { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); color: #fff; font: 14px/1.4 system-ui, Arial; background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 10px; }
+a { color: #9ad5ff; }
+</style>
+</head>
+<body>
+<div class="hint">Tap untuk meletakkan model. Cubit untuk <b>scale</b>, putar dua-jari untuk <b>rotate</b>.</div>
+<div id="app"></div>
+<div id="ui">
+<span class="pill">⚪ Reticle = target di permukaan</span>
+<span class="pill">📱 Buka via HTTPS (ngrok)</span>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
